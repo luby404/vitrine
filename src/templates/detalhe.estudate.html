@@ -1,0 +1,98 @@
+{% extends 'leyout/lp.html' %}
+
+
+{% block page %}
+
+<section class="mt-28 p-5">
+
+    <c-content>
+
+        <div class="flex flex-col gap-2">
+            <span class="text-2xl font-bold">Estudantes</span>
+            <p class="text-gray-400 text-sm">
+                Perfis validados por professores. Filtre por área e abra um perfil para saber mais.
+            </p>
+        </div>
+
+        <a href="{% url 'estudantes_lp' %}">
+            <c-button variant="link">
+                <i class="ri-arrow-left-line"></i>
+                <span>Voltar aos estudantes</span>
+            </c-button>
+        </a>
+
+
+        <div class="flex gap-3.5 flex-col md:flex-row mt-10">
+
+            <c-card class="hover:border flex-3 hover:border-primary transition">
+                <c-card.header>
+                    <div class="flex w-ful flex-col gap-7">
+                        <div class="flex items-center gap-1.5 tex">
+                            <div class="circle_user">
+                                <span>RC</span>
+                            </div>
+                            <div class="flex flex-col">
+                                <c-card.title>Ricardo Cayoca</c-card.title>
+                                <c-card.description>
+                                    Engenharia Civil, 4º ano
+                                </c-card.description>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-2">
+                            <c-card.title>Sobre</c-card.title>
+                            <c-card.description>
+                                Desenvolve sites e automatiza folhas de cálculo.
+                                Já criou pequenos sistemas de gestão para
+                                negócios locais e gosta de resolver problemas reais.
+                            </c-card.description>
+                        </div>
+
+                        <div class="flex flex-col gap-2">
+                            <c-card.title>Áreas de atuação</c-card.title>
+                        </div>
+
+                        <div class="flex flex-col gap-2">
+                            <c-card.title>Disponível para</c-card.title>
+                        </div>
+                    </div>
+                </c-card.header>
+            </c-card>
+
+            <div class="flex-2 flex flex-col gap-3 p-5">
+                <div class="text-sm text-primary">
+                    <i class="ri-check-line"></i>
+                    <span>Validado por</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <div class="circle_user">
+                        <span>RC</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <c-card.title>O professor cadastra</c-card.title>
+                        <c-card.description>
+                            Engenharia Civil, 4º ano
+                        </c-card.description>
+                    </div>
+                </div>
+
+                <c-card.title>Sobre</c-card.title>
+                <c-card.description>
+                    Para contactar este estudante, fale primeiro com o professor.
+                </c-card.description>
+
+                <c-button>
+                    <span>Contactar através do professor</span>
+                </c-button>
+            </div>
+
+
+
+        </div>
+
+
+    </c-content>
+
+</section>
+
+{% endblock %}

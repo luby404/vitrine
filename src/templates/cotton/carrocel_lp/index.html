@@ -1,0 +1,42 @@
+
+<div class="w-full overflow-hidden">
+  <div class="flex w-max animate-marquee ">
+
+    <!-- Primeiro grupo -->
+    <div class="flex shrink-0 items-center gap-4 pr-4">
+      <span class="rounded-full bg-transparent border px-5 py-3 text-sm">Desenvolvimento Web</span>
+      <span class="rounded-full bg-transparent border px-5 py-3 text-sm">Hidráulica</span>
+      <span class="rounded-full bg-transparent border px-5 py-3 text-sm">Engenharia Civil</span>
+      <span class="rounded-full bg-transparent border px-5 py-3 text-sm">Design Gráfico</span>
+      <span class="rounded-full bg-transparent border px-5 py-3 text-sm">Eletricidade</span>
+      <span class="rounded-full bg-transparent border px-5 py-3 text-sm">Marketing Digital</span>
+    </div>
+
+    <!-- Grupo duplicado para criar o loop -->
+    <div class="flex shrink-0 items-center gap-4 pr-4"
+         aria-hidden="true">
+      <span class="rounded-full bg-transparent border px-5 py-3 text-sm">Desenvolvimento Web</span>
+      <span class="rounded-full bg-transparent border px-5 py-3 text-sm">Hidráulica</span>
+      <span class="rounded-full bg-transparent border px-5 py-3 text-sm">Engenharia Civil</span>
+      <span class="rounded-full bg-transparent border px-5 py-3 text-sm">Design Gráfico</span>
+      <span class="rounded-full bg-transparent border px-5 py-3 text-sm">Eletricidade</span>
+      <span class="rounded-full bg-transparent border px-5 py-3 text-sm">Marketing Digital</span>
+    </div>
+
+  </div>
+</div>
+
+<style>
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+}
+</style>

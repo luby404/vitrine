@@ -1,0 +1,103 @@
+{% extends 'leyout/painel.leyout.html' %}
+
+{% block root %}
+
+<span class="font-bold text-xl">
+    Configurações da conta
+</span>
+
+<c-tabs default_value='auth' class="max-w-md w-full">
+    <c-tabs.list>
+        <c-tabs.trigger value='auth'>
+            <i class="ri-lock-line"></i>
+            <span>Segurança</span>
+        </c-tabs.trigger>
+        <c-tabs.trigger value='categoria'>
+            <i class="ri-file-list-line"></i>
+            <span>Categorias</span>
+        </c-tabs.trigger>
+    </c-tabs.list>
+    <c-tabs.content value='auth'>
+
+        <div class="flex flex-col gap-2">
+            <span class="text-md font-bold">Configurações de Segurança</span>
+            <p class="text-sm text-gray-500">
+                Não partilhe sua senha com ninguem!
+            </p>
+        </div>
+        <form class='w-full space-y-4'>
+
+            <c-form.field>
+                <c-form.label for='a_senha'>Senha Atual</c-form.label>
+                <c-input id='a_senha' name="senha_atual" type='password' placeholder='senha atual'></c-input>
+                <c-form.description>
+                    Para atualizar a senha, forneça a senha atual
+                </c-form.description>
+            </c-form.field>
+
+            <div class="flex items-center gap-2 5 w-full">
+                <c-form.field class="w-full">
+                    <c-form.label for='n_senha'>Nova senha</c-form.label>
+                    <c-input id='n_senha' name="senha_nova" type='password' placeholder='Password' requirid></c-input>
+                </c-form.field>
+                <c-form.field class="w-full">
+                    <c-form.label for='c_senha'>Confirmar senha</c-form.label>
+                    <c-input id='c_senha' name="confirm_senha" type='password' placeholder='confirmar senha'
+                        requirid></c-input>
+                </c-form.field>
+            </div>
+
+            <c-button type='submit'>
+                <span>Atualizar senha</span>
+            </c-button>
+        </form>
+
+    </c-tabs.content>
+    <c-tabs.content value='categoria' class="flex flex-col gap-2.5">
+
+        <div class="flex flex-col gap-2">
+            <span class="text-md font-bold">Categorias</span>
+            <p class="text-sm text-gray-500">
+                Cadastre categorias de despesas ou receita
+            </p>
+        </div>
+        <span></span>
+        <form class='w-full mt-5'>
+
+            <div class="flex items-center gap-1.5 w-full">
+                <c-input id='a_senha' name="senha_atual" type='password' placeholder='ex: Energia'></c-input>
+
+                <c-button type='submit'>
+                    <i class="ri-add-line"></i>
+                    <span>Adicionar</span>
+                </c-button>
+            </div>
+
+        </form>
+
+        <c-table>
+            <c-table.caption>
+                Lista de Categorias
+            </c-table.caption>
+            <c-table.header>
+                <c-table.row>
+                    <c-table.head class=''>Categoria</c-table.head>
+                    <c-table.head></c-table.head>
+                </c-table.row>
+            </c-table.header>
+            <c-table.body>
+                <c-table.row>
+                    <c-table.cell>Salario</c-table.cell>
+                    <c-table.cell class="text-right">
+                        <c-button variant="link">
+                            <i class="ri-delete-bin-2-line"></i>
+                        </c-button>
+                    </c-table.cell>
+                </c-table.row>
+            </c-table.body>
+        </c-table>
+
+    </c-tabs.content>
+</c-tabs>
+
+{% endblock %}

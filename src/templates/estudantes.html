@@ -1,0 +1,81 @@
+{% extends 'leyout/lp.html' %}
+
+
+{% block page %}
+
+<section class="mt-28 p-5">
+
+    <c-content>
+
+        <div class="flex flex-col gap-2">
+            <span class="text-2xl font-bold">Estudantes</span>
+            <p class="text-gray-400 text-sm">
+                Perfis validados por professores. Filtre por área e abra um perfil para saber mais.
+            </p>
+        </div>
+
+        <form action="" class="flex items-center gap-2.5">
+            <c-input type='serach' placeholder='Nome do estudante' />
+            
+            <c-select class='w-full'>
+                <c-select.trigger>
+                    <c-select.value placeholder='Area' />
+                </c-select.trigger>
+                <c-select.content>
+                    <c-select.item value='system'>System</c-select.item>
+                </c-select.content>
+            </c-select>
+            <c-select class='w-full'>
+                <c-select.trigger>
+                    <c-select.value placeholder='Curso' />
+                </c-select.trigger>
+                <c-select.content>
+                    <c-select.item value='system'>System</c-select.item>
+                </c-select.content>
+            </c-select>
+            
+
+            <c-button>
+                <i class="ri-search-line"></i>
+            </c-button>
+        </form>
+
+        
+        <div class="grid gap-3 md:grid-cols-3 mt-10">
+
+            <a href="{% url 'estudante_lp' 0 %}">
+                <c-card class="hover:border hover:border-primary transition">
+                    <c-card.header>
+                        <div class="flex items-center gap-1.5">
+                            <div class="circle_user">
+                                <span>RC</span>
+                            </div>
+                            <div class="flex flex-col">
+                                <c-card.title>O professor cadastra</c-card.title>
+                                <c-card.description>
+                                    Engenharia Civil, 4º ano
+                                </c-card.description>
+                            </div>
+                        </div>
+                        <c-card.description>
+                            Desenvolve sites e automatiza folhas de cálculo.
+                            Já criou pequenos sistemas de gestão para
+                            negócios locais e gosta de resolver problemas reais.
+                        </c-card.description>
+                        <span class="text-sm text-primary font-bold">
+                            Validado pro Eng.ª Ricardo Cayoca
+                        </span>
+                    </c-card.header>
+                </c-card>
+            </a>
+            
+
+
+        </div>
+
+
+    </c-content>
+
+</section>
+
+{% endblock %}

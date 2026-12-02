@@ -1,0 +1,77 @@
+{% extends 'leyout/base.html' %}
+
+
+{% block body %}
+
+<section class="max-w-5xl mx-auto w-full flex flex-col gap-2.5">
+
+    <header class="flex items-center justify-between  py-1 relative">
+        <c-logo />
+
+
+        <c-dropdown-menu>
+            <c-dropdown-menu.trigger>
+                <c-button variant='outline'>
+                    <i class="ri-user-line"></i>
+                    <span>Ricardo Cayoca</span>
+                </c-button>
+            </c-dropdown-menu.trigger>
+            <c-dropdown-menu.content class='w-56'>
+                <c-dropdown-menu.label>Minha conta</c-dropdown-menu.label>
+                <c-dropdown-menu.separator />
+                <a href="{% url 'painel' %}">
+                    <c-dropdown-menu.item>
+                        <i class="ri-function-line"></i>
+                        <span>Painel</span>
+                    </c-dropdown-menu.item>
+                </a>
+               
+                <a href="{% url 'conta' %}">
+                    <c-dropdown-menu.item>
+                        <i class="ri-settings-line"></i>
+                        <span>Configurações</span>
+                    </c-dropdown-menu.item>
+                </a>
+                <c-dropdown-menu.item class="text-red-600 hover:text-red-700">
+                    <i class="ri-logout-box-r-line"></i>
+                    <span>Terminar sessão</span>
+                </c-dropdown-menu.item>
+            </c-dropdown-menu.content>
+        </c-dropdown-menu>
+
+
+    </header>
+    {% block root %}
+
+    {% endblock %}
+    <footer class="border-t p-5 ">
+        <c-content>
+            <div class="flex items-start justify-between text-sm">
+
+                <p class="max-w-3/5 text-gray-300">
+                    Vitrine é gratuita. Os perfis são cadastrados e validados por professores e engenheiros.
+                </p>
+                <div class="flex flex-col gap-1.5">
+                    <a href="">
+                        <c-button variant="link">
+                            <span>Sobre o criado</span>
+                        </c-button>
+                    </a>
+                    <a href="">
+                        <c-button variant="link">
+                            <span>Portal</span>
+                        </c-button>
+                    </a>
+                    <a href="">
+                        <c-button variant="link">
+                            <span>Estudantes</span>
+                        </c-button>
+                    </a>
+                </div>
+
+            </div>
+        </c-content>
+    </footer>
+</section>
+
+{% endblock %}

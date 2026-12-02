@@ -1,0 +1,155 @@
+{% extends 'leyout/painel.leyout.html' %}
+
+{% block root %}
+
+<div class="flex flex-col gap-2">
+    <span class="text-xl font-bold">Olá, Ricardo</span>
+    <p class="text-sm text-gray-500">
+        Pronto para mais um dia de movimentações?
+    </p>
+</div>
+
+<div class="grid grid-cols-4 gap-2.5 max-md:grid-cols-2">
+
+    <c-card>
+        <c-card.header>
+            <c-card.description>Entradas</c-card.description>
+            <c-card.title>0</c-card.title>
+        </c-card.header>
+    </c-card>
+    <c-card>
+        <c-card.header>
+            <c-card.description>Saidas</c-card.description>
+            <c-card.title>0</c-card.title>
+        </c-card.header>
+    </c-card>
+    <c-card>
+        <c-card.header>
+            <c-card.description>Total hoje</c-card.description>
+            <c-card.title>0</c-card.title>
+        </c-card.header>
+    </c-card>
+    <c-card>
+        <c-card.header>
+            <c-card.description>Total em caixa</c-card.description>
+            <c-card.title>0</c-card.title>
+        </c-card.header>
+    </c-card>
+
+</div>
+
+<div class="flex items-center justify-between">
+    <span></span>
+
+    <div class="flex items-center gap-2">
+        <c-button variant="outline">
+            <i class="ri-filter-line"></i>
+            <span>Filtrar</span>
+        </c-button>
+
+
+        <c-sheet>
+            <c-sheet.trigger>
+                <c-button>
+                    <i class="ri-add-line"></i>
+                    <span>Adicionar</span>
+                </c-button>
+            </c-sheet.trigger>
+
+            <c-sheet.content side='top'>
+                <div class="flex flex-col gap-2.5 w-full max-w-3xl mx-auto relative">
+
+                    <c-sheet.header>
+                        <c-sheet.title>Nova movimentação</c-sheet.title>
+                        <c-sheet.description>
+                            This sheet appears from the right of the screen.
+                        </c-sheet.description>
+
+                    </c-sheet.header>
+                    <form class='w-full space-y-4 mt-4'>
+
+                        <div class="flex items-center gap-2 5">
+                            <c-select class='w-full'>
+                                <c-select.trigger>
+                                    <c-select.value placeholder='Selecionar categoria' />
+                                </c-select.trigger>
+                                <c-select.content>
+                                    <c-select.item value='light'>Light</c-select.item>
+                                </c-select.content>
+                            </c-select>
+
+                            <c-select class='w-full'>
+                                <c-select.trigger>
+                                    <c-select.value placeholder='Tipo' />
+                                </c-select.trigger>
+                                <c-select.content class="w-full">
+                                    <c-select.item value='1'>Entrada</c-select.item>
+                                    <c-select.item value='0'>Saida</c-select.item>
+                                </c-select.content>
+                            </c-select>
+
+                        </div>
+
+                        <c-form.field>
+                            <c-form.label for='valor'>Valor </c-form.label>
+                            <c-input id='valor' name="valor" type='number' placeholder='ex:2500'></c-input>
+                            <c-form.description>
+                                Informe apenas número sem casa decimal
+                            </c-form.description>
+                        </c-form.field>
+
+
+
+                        <div class="flex items-center justify-between">
+                            <span></span>
+                            <div class="flex items-center gap-2">
+                                <c-button type='submit' variant="outline" @click="open=false">
+                                    <span>Cancelar</span>
+                                </c-button>
+                                <c-button type='submit'>
+                                    <span>Salvar</span>
+                                </c-button>
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
+            </c-sheet.content>
+        </c-sheet>
+
+    </div>
+</div>
+
+<c-table>
+    <c-table.caption>
+        Lista de movimentações
+    </c-table.caption>
+    <c-table.header>
+        <c-table.row>
+            <c-table.head class=''>Categoria</c-table.head>
+            <c-table.head>Tipo</c-table.head>
+            <c-table.head>Valor</c-table.head>
+            <c-table.head>Data e hora</c-table.head>
+        </c-table.row>
+    </c-table.header>
+    <c-table.body>
+        <c-table.row>
+            <c-table.cell>Salario</c-table.cell>
+            <c-table.cell>
+                <c-badge variant='outline'>entrada</c-badge>
+            </c-table.cell>
+            <c-table.cell>2.500,00</c-table.cell>
+            <c-table.cell>11/11/2026 11:45</c-table.cell>
+        </c-table.row>
+        <c-table.row>
+            <c-table.cell>Salario</c-table.cell>
+            <c-table.cell>
+                <c-badge variant='outline'>saida</c-badge>
+            </c-table.cell>
+            <c-table.cell>2.500,00</c-table.cell>
+            <c-table.cell>11/11/2026 11:45</c-table.cell>
+        </c-table.row>
+    </c-table.body>
+</c-table>
+
+{% endblock %}

@@ -1,0 +1,153 @@
+{% extends 'leyout/lp.html' %}
+
+
+{% block page %}
+
+<section class="flex flex-col gap-2.5 items-center justify-around min-h-dvh  w-full bg_app">
+
+    <div class="flex flex-col gap-5 mt-20 text-center  justify-center items-center max-w-fit md:max-w-4xl p-4">
+        <c-badge variant='outline' class="animate-bounce">
+            <span>Gratuito para estudantes, professores e empresas</span>
+        </c-badge>
+        <span class="text-4xl md:text-6xl font-extrabold">
+            Talento universitário, validado por quem o ensina.
+        </span>
+        <p class="text-gray-400 text-sm md:max-w-10/12">
+            Professores e engenheiros cadastram os melhores estudantes. Empresas encontram jovens de confiança para
+            estágio, contrato ou freelance.
+        </p>
+        <div class="flex items-center gap-2">
+            <a href="{% url 'estudantes_lp' %}">
+                <c-button>Ver estudantes</c-button>
+            </a>
+            <a href="#como_funciona">
+                <c-button variant='outline'>Como funciona</c-button>
+            </a>
+        </div>
+    </div>
+
+    <c-carrocel_lp />
+
+</section>
+
+
+<section class="p-4 md:p-24" id="como_funciona">
+
+    <c-content>
+        <div class="flex w-ful items-center justify-around gap-2.5">
+            <c-num_lp text="estudantes validados" value="64.000" />
+            <c-num_lp text="professores" value="4.500" />
+            <c-num_lp text="custo para começar" value="0,00 kz" />
+        </div>
+    </c-content>
+
+</section>
+
+<section class="p-4">
+
+    <c-content>
+
+        <div class="flex flex-col gap-2">
+            <span class="text-2xl font-bold">Como funciona</span>
+            <p class="text-gray-400 text-sm">Três passos simples, com o professor no centro da confiança.</p>
+        </div>
+
+        <div class="grid gap-3 md:grid-cols-3">
+
+            <c-card class="">
+                <c-card.header>
+                    <div class="step_circle">
+                        <span>1</span>
+                    </div>
+                    <c-card.title>O professor cadastra</c-card.title>
+                    <c-card.description>Regista os estudantes que conhece e recomenda: foto, apresentação e áreas de
+                        atuação.</c-card.description>
+                </c-card.header>
+            </c-card>
+            <c-card class="">
+                <c-card.header>
+                    <div class="step_circle">
+                        <span>2</span>
+                    </div>
+                    <c-card.title>A empresa procura</c-card.title>
+                    <c-card.description>Pesquisa por área e vê quem validou cada perfil, com contexto real sobre o
+                        estudante.</c-card.description>
+                </c-card.header>
+            </c-card>
+            <c-card class="">
+                <c-card.header>
+                    <div class="step_circle">
+                        <span>3</span>
+                    </div>
+                    <c-card.title>O contacto é direto</c-card.title>
+                    <c-card.description>A empresa fala com o professor, que faz a ponte com o estudante para
+                        estágio, contrato ou freelance.</c-card.description>
+                </c-card.header>
+            </c-card>
+
+        </div>
+
+
+
+    </c-content>
+
+
+</section>
+
+<section class="p-4 md:p-12">
+    <c-content>
+        <div class="grid gap-3 md:grid-cols-3">
+
+            <c-card class="">
+                <c-card.header>
+                    <c-card.title>Para estudantes</c-card.title>
+                    <c-card.description>
+                        Ganhe visibilidade sem pagar. O seu professor apresenta o seu trabalho a empresas.
+                    </c-card.description>
+                </c-card.header>
+            </c-card>
+            <c-card class="">
+                <c-card.header>
+
+                    <c-card.title>Para professores</c-card.title>
+                    <c-card.description>
+                        Recomende quem merece e dê aos seus estudantes uma porta de entrada no mercado.
+                    </c-card.description>
+                </c-card.header>
+            </c-card>
+            <c-card class="">
+                <c-card.header>
+
+                    <c-card.title>Para empresas</c-card.title>
+                    <c-card.description>
+                        Encontre talento recomendado por engenheiros licenciados, sem processos longos
+                    </c-card.description>
+                </c-card.header>
+            </c-card>
+
+        </div>
+    </c-content>
+</section>
+
+<section class="my-0 ">
+
+    <c-content>
+
+        <div class="flex items-center justify-center flex-col gap-5 h-60 bg-primary rounded-xl my-10 mx-5 md:mx-0 ">
+            <span class="text-secondary text-2xl md:text-3xl max-w-4/5 text-center font-bold">
+                É professor ou engenheiro? Comece a dar visibilidade aos seus estudantes.
+            </span>
+            <c-button variant='outline'>
+                <span>Conheça os professores</span>
+            </c-button>
+        </div>
+
+    </c-content>
+
+</section>
+
+
+
+
+
+{% endblock %}
