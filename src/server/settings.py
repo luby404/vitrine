@@ -43,7 +43,6 @@ INSTALLED_APPS = [
     "django_cotton",
 
     "apps.core",
-    "apps.account",
     "apps.studant",
 ]
 
