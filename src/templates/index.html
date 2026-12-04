@@ -137,15 +137,44 @@
             <span class="text-secondary text-2xl md:text-3xl max-w-4/5 text-center font-bold">
                 É professor ou engenheiro? Comece a dar visibilidade aos seus estudantes.
             </span>
-            <c-button variant='outline'>
-                <span>Conheça os professores</span>
-            </c-button>
+            <a href="{% url 'estudantes_lp' %}">
+                <c-button variant='outline'>
+                    <span>Conheça os estudantes</span>
+                </c-button>
+            </a>
         </div>
 
     </c-content>
 
 </section>
+<footer class="border-t p-5 ">
+    <c-content>
+        <div class="flex items-start justify-between text-sm">
 
+            <p class="max-w-3/5 text-gray-300">
+                Vitrine é gratuita. Os perfis são cadastrados e validados por professores e engenheiros.
+            </p>
+            <div class="flex flex-col gap-1.5">
+                <a href="">
+                    <c-button variant="link">
+                        <span>Sobre o criado</span>
+                    </c-button>
+                </a>
+                <a href="">
+                    <c-button variant="link">
+                        <span>Portal</span>
+                    </c-button>
+                </a>
+                <a href="">
+                    <c-button variant="link">
+                        <span>Estudantes</span>
+                    </c-button>
+                </a>
+            </div>
+
+        </div>
+    </c-content>
+</footer>
 
 
 

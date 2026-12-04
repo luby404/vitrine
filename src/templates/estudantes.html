@@ -7,6 +7,13 @@
 
     <c-content>
 
+        <a href="/">
+            <c-button variant="link">
+                <i class="ri-arrow-left-line"></i>
+                <span>Voltar ao início</span>
+            </c-button>
+        </a>
+
         <div class="flex flex-col gap-2">
             <span class="text-2xl font-bold">Estudantes</span>
             <p class="text-gray-400 text-sm">
@@ -15,14 +22,25 @@
         </div>
 
         <form action="" class="flex items-center gap-2.5">
-            <c-input type='serach' placeholder='Nome do estudante' />
-            
+            <c-select class='w-full'>
+                <c-select.trigger>
+                    <c-select.value placeholder='professore' />
+                </c-select.trigger>
+                <c-select.content>
+                    {% for i in list_professores %}
+                    <c-select.item value='{{ i.id }}'>{{ i.nome }}</c-select.item>
+                    {% endfor %}
+                </c-select.content>
+            </c-select>
+
             <c-select class='w-full'>
                 <c-select.trigger>
                     <c-select.value placeholder='Area' />
                 </c-select.trigger>
                 <c-select.content>
-                    <c-select.item value='system'>System</c-select.item>
+                    {% for i in list_areas %}
+                    <c-select.item value='{{ i.id }}'>{{ i.nome }}</c-select.item>
+                    {% endfor %}
                 </c-select.content>
             </c-select>
             <c-select class='w-full'>
@@ -30,45 +48,50 @@
                     <c-select.value placeholder='Curso' />
                 </c-select.trigger>
                 <c-select.content>
-                    <c-select.item value='system'>System</c-select.item>
+                    {% for i in list_cursos %}
+                    <c-select.item value='{{ i.id }}'>{{ i.nome }}</c-select.item>
+                    {% endfor %}
                 </c-select.content>
             </c-select>
-            
+
 
             <c-button>
                 <i class="ri-search-line"></i>
             </c-button>
         </form>
 
-        
+
         <div class="grid gap-3 md:grid-cols-3 mt-10">
 
-            <a href="{% url 'estudante_lp' 0 %}">
+
+            {% for e in list_estudantes %}
+
+            <a href="{% url 'estudante_lp' e.id %}">
                 <c-card class="hover:border hover:border-primary transition">
                     <c-card.header>
                         <div class="flex items-center gap-1.5">
                             <div class="circle_user">
-                                <span>RC</span>
+                                <i class="ri-user-line"></i>
                             </div>
                             <div class="flex flex-col">
-                                <c-card.title>O professor cadastra</c-card.title>
+                                <c-card.title>{{ e.nome }}</c-card.title>
                                 <c-card.description>
-                                    Engenharia Civil, 4º ano
+                                    {{ e.curso }}, {{ e.ano }}º ano
                                 </c-card.description>
                             </div>
                         </div>
                         <c-card.description>
-                            Desenvolve sites e automatiza folhas de cálculo.
-                            Já criou pequenos sistemas de gestão para
-                            negócios locais e gosta de resolver problemas reais.
+                            {{ e.sobre }}
                         </c-card.description>
                         <span class="text-sm text-primary font-bold">
-                            Validado pro Eng.ª Ricardo Cayoca
+                            Validado pro Eng.ª {{ e.professor }}
                         </span>
                     </c-card.header>
                 </c-card>
             </a>
-            
+
+            {% endfor %}
+
 
 
         </div>

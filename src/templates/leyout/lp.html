@@ -7,11 +7,18 @@
     <div class="w-full max-w-5xl mx-auto flex items-center justify-between">
         <c-logo />
 
-        <a href="/admin/">
-            <div class="flex items-center gap-2">
-                <c-button>Sou Professor</c-button>
-            </div>
-        </a>
+        <div class="flex item-center">
+            <a href="">
+                <c-button variant="link">
+                    <span>Estudantes</span>
+                </c-button> 
+            </a>
+            <a href="/admin/">
+                <div class="flex items-center gap-2">
+                    <c-button>Entrar</c-button>
+                </div>
+            </a>
+        </div>
     </div>
 
 </header>
@@ -22,34 +29,7 @@
     {% block page %}
 
     {% endblock %}
-    <footer class="border-t p-5 ">
-        <c-content>
-            <div class="flex items-start justify-between text-sm">
 
-                <p class="max-w-3/5 text-gray-300">
-                    Vitrine é gratuita. Os perfis são cadastrados e validados por professores e engenheiros.
-                </p>
-                <div class="flex flex-col gap-1.5">
-                    <a href="">
-                        <c-button variant="link">
-                            <span>Sobre o criado</span>
-                        </c-button>
-                    </a>
-                    <a href="">
-                        <c-button variant="link">
-                            <span>Portal</span>
-                        </c-button>
-                    </a>
-                    <a href="">
-                        <c-button variant="link">
-                            <span>Estudantes</span>
-                        </c-button>
-                    </a>
-                </div>
-
-            </div>
-        </c-content>
-    </footer>
 </main>
 
 {% endblock %}

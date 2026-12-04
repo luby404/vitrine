@@ -7,19 +7,21 @@
 
     <c-content>
 
-        <div class="flex flex-col gap-2">
-            <span class="text-2xl font-bold">Estudantes</span>
-            <p class="text-gray-400 text-sm">
-                Perfis validados por professores. Filtre por área e abra um perfil para saber mais.
-            </p>
-        </div>
-
         <a href="{% url 'estudantes_lp' %}">
             <c-button variant="link">
                 <i class="ri-arrow-left-line"></i>
                 <span>Voltar aos estudantes</span>
             </c-button>
         </a>
+        
+        <div class="flex flex-col gap-2">
+            <span class="text-2xl font-bold">Detalhes do Estudante</span>
+            <p class="text-gray-400 text-sm">
+                Saibe mais sobre o estudante e quem o recomendou
+            </p>
+        </div>
+
+        
 
 
         <div class="flex gap-3.5 flex-col md:flex-row mt-10">
@@ -29,12 +31,12 @@
                     <div class="flex w-ful flex-col gap-7">
                         <div class="flex items-center gap-1.5 tex">
                             <div class="circle_user">
-                                <span>RC</span>
+                                <i class="ri-user-line"></i>
                             </div>
                             <div class="flex flex-col">
-                                <c-card.title>Ricardo Cayoca</c-card.title>
+                                <c-card.title>{{ e.nome }}</c-card.title>
                                 <c-card.description>
-                                    Engenharia Civil, 4º ano
+                                    {{ e.curso }}, {{ e.ano }}º ano
                                 </c-card.description>
                             </div>
                         </div>
@@ -42,18 +44,30 @@
                         <div class="flex flex-col gap-2">
                             <c-card.title>Sobre</c-card.title>
                             <c-card.description>
-                                Desenvolve sites e automatiza folhas de cálculo.
-                                Já criou pequenos sistemas de gestão para
-                                negócios locais e gosta de resolver problemas reais.
+                                {{ e.sobre }}
                             </c-card.description>
                         </div>
 
                         <div class="flex flex-col gap-2">
                             <c-card.title>Áreas de atuação</c-card.title>
+                            <div class="flex items-center gap-1.5">
+                                {% for a in e.areas_lista %}
+                                <c-badge variant="outline">
+                                    <span>{{ a }}</span>
+                                </c-badge>
+                                {% endfor %}
+                            </div>
                         </div>
 
                         <div class="flex flex-col gap-2">
                             <c-card.title>Disponível para</c-card.title>
+                            <div class="flex items-center gap-1.5">
+                                {% for aa in e.areas_atuacao_lista %}
+                                <c-badge variant="outline">
+                                    <span>{{ aa }}</span>
+                                </c-badge>
+                                {% endfor %}
+                            </div>
                         </div>
                     </div>
                 </c-card.header>
@@ -66,24 +80,26 @@
                 </div>
                 <div class="flex items-center gap-1.5">
                     <div class="circle_user">
-                        <span>RC</span>
+                        <i class="ri-user-line"></i>
                     </div>
                     <div class="flex flex-col">
-                        <c-card.title>O professor cadastra</c-card.title>
+                        <c-card.title>{{ e.professor }}</c-card.title>
                         <c-card.description>
-                            Engenharia Civil, 4º ano
+                            {{ e.professor.titulo }}
                         </c-card.description>
                     </div>
                 </div>
 
                 <c-card.title>Sobre</c-card.title>
                 <c-card.description>
-                    Para contactar este estudante, fale primeiro com o professor.
+                    {{ e.professor.sobre }}
                 </c-card.description>
 
-                <c-button>
-                    <span>Contactar através do professor</span>
-                </c-button>
+                <a href="" class="flex flex-col w-full">
+                    <c-button>
+                        <span>Contactar Agora mesmo</span>
+                    </c-button>
+                </a>
             </div>
 
 
