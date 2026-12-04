@@ -666,9 +666,6 @@
   .overflow-y-auto {
     overflow-y: auto;
   }
-  .scroll-smooth {
-    scroll-behavior: smooth;
-  }
   .rounded-full {
     border-radius: calc(infinity * 1px);
   }
