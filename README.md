@@ -1,40 +1,60 @@
 # Vitrine
 
-Uma plataforma onde talentos universitários  são validados por quem os ensina
+**Uma plataforma onde talentos universitários são apresentados e validados por quem os ensina.**
+
+A Vitrine é uma plataforma que aproxima estudantes universitários de empresas e profissionais, permitindo que professores e profissionais apresentem talentos que consideram preparados para oportunidades no mercado de trabalho.
+
+O objetivo é facilitar a identificação de estudantes com potencial para estágios, trabalhos freelance e oportunidades de emprego.
 
 ## Objetivo
-Desenvolver uma plataforma onde professores e proficionais 
-podem expor perfils de estudantes para que empresas possam selecionar para estagio, freelancer, Contrato.
 
-## Requisitos
-- Gestão de Estudates
-- Gestão de Professores
-- Gestão de Areas e Cursos
+Criar um espaço onde o talento académico possa ganhar visibilidade e onde empresas possam encontrar estudantes com competências relevantes para as suas necessidades.
 
+## Funcionalidades do MVP
 
-## Para o Futuro
-- Painel Para professores
-- Enviar menssages a professores dentro da plataforma
-- Carregar images de estudantes
-- Sistema de doação para motivar a atualizar a plataforma.
+- Gestão de estudantes.
+- Gestão de professores.
+- Gestão de áreas de formação e cursos.
+- Associação de estudantes aos respetivos professores.
+- Disponibilização de perfis para consulta por empresas.
 
-## Minhas decisões
-- No mvp optei por não Desenvolver um painel de gestão para os professores pode o Framework Django
-oferece um painel de gestão bem completo e personalizavel
+## Funcionalidades futuras
 
-- Images de estudantes não são necessarios no mvp devido os custos inicias de hospedagem, tambem a gestão
-de arquivios de midia não são necessario do MVP
+- Painel próprio para professores.
+- Sistema de mensagens entre empresas e professores.
+- Upload de fotografias dos estudantes.
+- Sistema de doações para apoiar a manutenção e evolução da plataforma.
 
-- Os professores não necessariamente precisam acessar um painel para gestão por isso ao modelar a tabela
-de professores coloquei o FK (Chave estrangeira)  como null=True
- 
+## Decisões técnicas e arquiteturais
+
+Durante o planeamento do MVP, algumas decisões foram tomadas para reduzir a complexidade inicial e concentrar os esforços nas funcionalidades essenciais.
+
+**1. Utilização do Django Admin**
+
+Optei por não desenvolver um painel administrativo personalizado para professores no MVP. O Django disponibiliza um painel administrativo completo e personalizável, permitindo centralizar inicialmente as operações de gestão sem aumentar significativamente o tempo de desenvolvimento.
+
+**2. Ausência de imagens no MVP**
+
+A funcionalidade de carregamento de fotografias dos estudantes foi adiada devido aos custos iniciais de hospedagem e armazenamento de ficheiros. No MVP, os perfis serão apresentados através de informações textuais.
+
+**3. Acesso dos professores à plataforma**
+
+Os professores não precisam necessariamente de possuir uma conta para que a plataforma funcione na sua primeira versão.
+
+Por esse motivo, a relação entre professores e utilizadores foi modelada de forma opcional, permitindo que um professor seja registado e associado a estudantes sem precisar de aceder diretamente ao sistema.
 
 ## Motivação
-A motivação para desenvolver essa plataforma foi devido o discurso de apresentação de um professor,
-e conversando com ele, lhe propus a idea e ele achou interessante. como eu gosto de desafio progetei, 
-arquitetei e modelei todo o projeto do back-end ao front-end
 
-## Tecnologias
-Python, Django, TaillwindCss, Html, Css, JS, Alpine.js
+A ideia surgiu após um discurso de apresentação realizado por um professor universitário. Depois de uma conversa sobre o assunto, apresentei-lhe a proposta de desenvolver uma plataforma com esse propósito, tendo recebido uma reação positiva.
 
+Como gosto de desafios de engenharia de software, decidi transformar a ideia num projeto real, ficando responsável pelo planeamento, arquitetura, modelação da base de dados e desenvolvimento do backend e frontend.
 
+## Tecnologias utilizadas
+
+- **Backend:** Python, Django
+- **Frontend:** HTML, CSS, JavaScript, Alpine.js
+- **Estilização:** Tailwind CSS
+
+## Estado do projeto
+
+Em desenvolvimento — MVP.
