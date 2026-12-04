@@ -3,7 +3,7 @@ from apps.core.models import Professor, Area, Curso
 
 
 
-class Estudante(models.Model):
+class Estudante(BaseModel):
     ANOS = [(i, f"{i}.º ano") for i in range(1, 6)]
 
     professor = models.ForeignKey(Professor, on_delete=models.CASCADE, related_name="estudantes")
